@@ -1,0 +1,9 @@
+node_modules/
+game/dist/
+game/dev/*.bundle.js
+game/dev/race/*.bundle.js
+android/build/
+android/assets/
+*.keystore
+/QuantumBrawl.apk
+*.idsig

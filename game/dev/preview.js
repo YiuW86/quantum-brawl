@@ -1,0 +1,15 @@
+import * as THREE from 'three';
+import { Rig } from '../src/characters.js';
+const r = new THREE.WebGLRenderer({ antialias: true });
+r.setSize(1600, 700); document.body.appendChild(r.domElement);
+r.toneMapping = THREE.ACESFilmicToneMapping; r.outputColorSpace = THREE.SRGBColorSpace;
+const sc = new THREE.Scene(); sc.background = new THREE.Color(0x3b3f7a);
+sc.add(new THREE.HemisphereLight(0xbfd8ff, 0x5a4a7a, 1.6));
+const d = new THREE.DirectionalLight(0xffffff, 2.2); d.position.set(3, 6, 6); sc.add(d);
+const cam = new THREE.PerspectiveCamera(30, 1600/700, 0.1, 100); cam.position.set(0, 1.4, 13); cam.lookAt(0, 1.0, 0);
+const ids = ['penguin','hamster','duck','capybara']; const rigs = [];
+const facing = (new URLSearchParams(location.search)).get('f');
+ids.forEach((id, i) => { const g = new Rig(id); g.root.position.x = -4.5 + i * 3; sc.add(g.root); rigs.push(g); });
+let anim = (new URLSearchParams(location.search)).get('a') || 'showcase';
+for (let k = 0; k < 60; k++) rigs.forEach(g => g.update(1/60, { facing: facing? +facing : 1, anim, animT: 0.2, animP: 0.5, vx: 0, vy: 0, grounded: true, move: 'jab', combo:0, yawOverride: facing ? undefined : 0 }));
+r.render(sc, cam); window.done = true;
